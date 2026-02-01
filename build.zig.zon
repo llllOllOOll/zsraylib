@@ -1,0 +1,12 @@
+.{
+    .name = .zraylib,
+    .version = "0.0.0",
+    .fingerprint = 0x77b5afe417568124, // Changing this has security and trust implications.
+    .minimum_zig_version = "0.16.0-dev.2261+d6b3dd25a",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+    },
+}
