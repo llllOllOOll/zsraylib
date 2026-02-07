@@ -15,6 +15,7 @@ pub const c = @cImport({
 pub const setConfigFlags = c.SetConfigFlags;
 pub const setExitKey = c.SetExitKey;
 pub const FLAG_WINDOW_RESIZABLE = c.FLAG_WINDOW_RESIZABLE;
+pub const FLAG_VSYNC_HINT = c.FLAG_VSYNC_HINT;
 
 // ==================== Common Types ====================
 
@@ -97,6 +98,7 @@ pub const setTargetFPS = c.SetTargetFPS;
 pub const getFrameTime = c.GetFrameTime;
 pub const getTime = c.GetTime;
 pub const getFPS = c.GetFPS;
+pub const drawFPS = c.DrawFPS;
 
 // ==================== Input - Keyboard ====================
 

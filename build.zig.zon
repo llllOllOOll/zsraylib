@@ -3,7 +3,12 @@
     .version = "0.0.0",
     .fingerprint = 0x77b5afe417568124, // Changing this has security and trust implications.
     .minimum_zig_version = "0.16.0-dev.2261+d6b3dd25a",
-    .dependencies = .{},
+    .dependencies = .{
+        .raylib = .{
+            .url = "git+https://github.com/raysan5/raylib#a6fa8b9ff44a83aad9962141804cfcaa2a86928d",
+            .hash = "raylib-5.6.0-dev-whq8uL0uDQV54ynAiTxKedMd6J0Xhee5PeLzOG0PqzNr",
+        },
+    },
     .paths = .{
         "build.zig",
         "build.zig.zon",
