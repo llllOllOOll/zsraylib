@@ -1,9 +1,6 @@
-// This is the main module file that exports all Raylib functionality
-// with Zig-friendly wrappers for better ergonomics
-
 const std = @import("std");
 
-// Raw C bindings
+// Raw C bindings - since we're linking raylib library directly
 pub const c = @cImport({
     @cInclude("raylib.h");
     // @cInclude("raymath.h");  // Uncomment if you need math functions

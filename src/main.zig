@@ -1,25 +1,20 @@
-const std = @import("std");
-const Io = std.Io;
+const raylib = @import("zsraylib");
 
-const zraylib = @import("zraylib");
+pub fn main() void {
+    const screenWidth = 800;
+    const screenHeight = 450;
 
-pub fn main(init: std.process.Init) !void {
-    std.debug.print("All your {s} are belong to us.\n", .{"codebase"});
+    raylib.initWindow(screenWidth, screenHeight, "Zig Raylib Window");
+    defer raylib.closeWindow();
 
-    const arena: std.mem.Allocator = init.arena.allocator();
+    raylib.setTargetFPS(60);
 
-    const args = try init.minimal.args.toSlice(arena);
-    for (args) |arg| {
-        std.log.info("arg: {s}", .{arg});
+    while (!raylib.windowShouldClose()) {
+        raylib.beginDrawing();
+        raylib.clearBackground(raylib.RAYWHITE);
+
+        raylib.drawText("Hello, Zig Raylib!", 190, 200, 20, raylib.LIGHTGRAY);
+
+        raylib.endDrawing();
     }
-
-    const io = init.io;
-
-    var stdout_buffer: [1024]u8 = undefined;
-    var stdout_file_writer: Io.File.Writer = .init(.stdout(), io, &stdout_buffer);
-    const stdout_writer = &stdout_file_writer.interface;
-
-    try zraylib.printAnotherMessage(stdout_writer);
-
-    try stdout_writer.flush(); // Don't forget to flush!
 }
