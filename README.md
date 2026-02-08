@@ -1,177 +1,200 @@
-# zraylib
+# zsraylib
 
-Zig bindings for [Raylib](https://www.raylib.com/) - A simple and easy-to-use library to enjoy videogames programming.
+Zig bindings for Raylib - A simple and easy-to-use library to enjoy videogames programming.
 
-## Features
+## Overview
 
-- ✅ Direct C bindings to Raylib
-- ✅ Re-exported common types and constants
-- ✅ Minimal wrapper, close to C API
-- ✅ Easy to use as a Zig module
-- ✅ System Raylib support
+This project provides Zig language bindings for Raylib, a simple C library designed to make videogames programming easy and fun. It uses modern Zig 0.16 features and provides a clean interface to Raylib's functionality.
 
 ## Prerequisites
 
-Install Raylib on your system:
-
-**Linux (Ubuntu/Debian):**
-```bash
-sudo apt install libraylib-dev
-```
-
-**macOS:**
-```bash
-brew install raylib
-```
-
-**Arch Linux:**
-```bash
-sudo pacman -S raylib
-```
+- Zig 0.16.0 or later
+- C compiler (usually included with Zig)
+- System libraries for graphics:
+  - Linux: `libgl1-mesa-dev`, `libx11-dev`, `libxrandr-dev`, `libxinerama-dev`, `libxcursor-dev`, `libxi-dev`
+  - macOS: Xcode Command Line Tools
+  - Windows: Visual Studio Build Tools or MinGW-w64
 
 ## Installation
 
-### As a dependency (from GitHub)
+1. Clone this repository:
+   ```bash
+   git clone <repository-url>
+   cd zsraylib
+   ```
 
-Add to your `build.zig.zon`:
+2. Build the project:
+   ```bash
+   zig build
+   ```
 
-```zig
-.{
-    .name = "your-project",
-    .version = "0.1.0",
-    .dependencies = .{
-        .zraylib = .{
-            .url = "https://github.com/your-username/zraylib/archive/main.tar.gz",
-            .hash = "1220...", // Zig will tell you the correct hash
-        },
-    },
-}
+## Known Issues with Zig 0.16
+
+Due to API changes in Zig 0.16, the cached Raylib build file needs compatibility fixes. If you encounter errors like:
+
+```
+error: root source file struct 'process' has no member named 'getEnvVarOwned'
+error: root source file struct 'fs' has no member named 'cwd'
 ```
 
-In your `build.zig`:
+Run the provided fix script:
 
-```zig
-const zraylib_dep = b.dependency("zraylib", .{
-    .target = target,
-    .optimize = optimize,
-});
-
-const zraylib = zraylib_dep.module("zraylib");
-
-exe.root_module.addImport("zraylib", zraylib);
+```bash
+./apply-raylib-diff.sh
 ```
 
-### Local development
+This script patches the Raylib cache file to be compatible with Zig 0.16 APIs.
 
-Add to your `build.zig.zon`:
+## Building
 
-```zig
-.{
-    .name = "your-project",
-    .version = "0.1.0",
-    .dependencies = .{
-        .zraylib = .{
-            .path = "../zraylib",  // Local path
-        },
-    },
-}
+### Standard Build
+
+```bash
+zig build
 ```
 
-## Usage
-
-```zig
-const std = @import("std");
-const rl = @import("zraylib");
-
-pub fn main() !void {
-    rl.initWindow(800, 450, "Hello zraylib!");
-    defer rl.closeWindow();
-
-    rl.setTargetFPS(60);
-
-    while (!rl.windowShouldClose()) {
-        rl.beginDrawing();
-        defer rl.endDrawing();
-
-        rl.clearBackground(rl.RAYWHITE);
-        rl.drawText("Hello from zraylib!", 190, 200, 20, rl.LIGHTGRAY);
-    }
-}
-```
-
-## Examples
-
-Run the basic example:
+### Run the Application
 
 ```bash
 zig build run
 ```
 
-Run tests:
+### Build Options
+
+You can customize the build with standard Zig options:
 
 ```bash
-zig build test
+# Debug build (default)
+zig build
+
+# Release optimized build
+zig build -Doptimize=ReleaseFast
+
+# Small release build
+zig build -Doptimize=ReleaseSmall
+
+# Safe release build
+zig build -Doptimize=ReleaseSafe
 ```
 
-## API
+### Cross-compilation
 
-zraylib provides direct access to Raylib's C API. All functions and types are re-exported with the same names:
+```bash
+# Build for different targets
+zig build -Dtarget=x86_64-windows
+zig build -Dtarget=aarch64-macos
+zig build -Dtarget=wasm32-emscripten
+```
 
-### Common Types
-- `Vector2`, `Vector3`, `Vector4`
-- `Color`, `Rectangle`
-- `Texture2D`, `Image`, `Font`
-- `Camera2D`, `Camera3D`
-- `Sound`, `Music`
+## Usage
 
-### Common Functions
-- `initWindow()`, `closeWindow()`, `windowShouldClose()`
-- `beginDrawing()`, `endDrawing()`, `clearBackground()`
-- `drawText()`, `drawRectangle()`, `drawCircle()`
-- `loadTexture()`, `unloadTexture()`, `drawTexture()`
-- `isKeyPressed()`, `isKeyDown()`, `getMousePosition()`
+The library provides Zig bindings to Raylib's functionality. Here's a basic example:
 
-### Color Constants
-- `WHITE`, `BLACK`, `RED`, `GREEN`, `BLUE`
-- `RAYWHITE`, `LIGHTGRAY`, `GRAY`, `DARKGRAY`
-- And many more...
+```zig
+const std = @import("std");
+const zsraylib = @import("zsraylib");
 
-For full API documentation, see [Raylib Cheatsheet](https://www.raylib.com/cheatsheet/cheatsheet.html).
+pub fn main() !void {
+    // Initialize Raylib
+    const screen_width = 800;
+    const screen_height = 450;
+    
+    zsraylib.initWindow(screen_width, screen_height, "My Zig Raylib Game");
+    defer zsraylib.closeWindow();
+
+    zsraylib.setTargetFPS(60);
+
+    while (!zsraylib.windowShouldClose()) {
+        zsraylib.beginDrawing();
+        zsraylib.clearBackground(zsraylib.RAYWHITE);
+        
+        // Your drawing code here
+        zsraylib.drawText("Hello from Zig!", 190, 200, 20, zsraylib.MAROON);
+        
+        zsraylib.endDrawing();
+    }
+}
+```
 
 ## Project Structure
 
 ```
-zraylib/
-├── build.zig          # Build configuration
-├── build.zig.zon      # Package metadata
+zsraylib/
 ├── src/
-│   └── root.zig       # Main module with all Raylib bindings
-├── examples/
-│   └── basic.zig      # Basic usage example
-└── README.md
+│   ├── main.zig          # Example/main application
+│   └── root.zig          # Zig bindings to Raylib
+├── build.zig             # Build configuration
+├── build.zig.zon         # Dependencies
+├── apply-raylib-diff.sh  # Fix script for Zig 0.16 compatibility
+├── fix-raylib-cache.sh   # Alternative fix script
+└── fixed_cache_build.zig # Fixed Raylib build template
 ```
 
-## Why zraylib?
+## Development
 
-- **Simple**: Minimal wrapper around Raylib C API
-- **Familiar**: If you know Raylib, you know zraylib
-- **Flexible**: Use system Raylib or bundle your own
-- **Reusable**: Share across multiple projects
-- **Community**: Follows Zig gamedev conventions (like zgpu, zgui)
+### Adding Raylib Features
+
+To add new Raylib bindings, edit `src/root.zig` and add the necessary function declarations and types based on the Raylib C API.
+
+### Testing Changes
+
+After making changes:
+
+```bash
+zig build
+zig build run
+```
+
+### Dependencies
+
+The project uses the official Raylib Zig package as a dependency, specified in `build.zig.zon`.
+
+## Troubleshooting
+
+### Cache Issues
+
+If you encounter build issues related to the Raylib cache, try:
+
+1. Clear the cache:
+   ```bash
+   rm -rf ~/.cache/zig/p/raylib-*
+   ```
+
+2. Run the fix script:
+   ```bash
+   ./apply-raylib-diff.sh
+   ```
+
+3. Rebuild:
+   ```bash
+   zig build
+   ```
+
+### Compilation Errors
+
+For API compatibility errors with Zig 0.16, ensure you've run the compatibility fix script:
+
+```bash
+./apply-raylib-diff.sh
+```
+
+This patches the cached Raylib build.zig file to use the correct Zig 0.16 APIs.
 
 ## License
 
-MIT License - see LICENSE file for details.
-
-Raylib is licensed under the zlib/libpng license.
+This project follows the same license as Raylib (zlib/libpng license). See the Raylib repository for more details.
 
 ## Contributing
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
 ## Resources
 
 - [Raylib Official Website](https://www.raylib.com/)
+- [Raylib GitHub](https://github.com/raysan5/raylib)
+- [Zig Programming Language](https://ziglang.org/)
 - [Raylib Cheatsheet](https://www.raylib.com/cheatsheet/cheatsheet.html)
-- [Raylib Examples](https://www.raylib.com/examples.html)
-- [Zig Language](https://ziglang.org/)
