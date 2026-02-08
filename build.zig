@@ -33,7 +33,23 @@ pub fn build(b: *std.Build) void {
     });
     b.installArtifact(exe);
 
-    const run_cmd = b.addRunArtifact(exe);
-    const run_step = b.step("run", "Run the app");
-    run_step.dependOn(&run_cmd.step);
+    if (target.query.os_tag == .emscripten) {
+        // For now, create a basic WASM library
+        const wasm = b.addLibrary(.{
+            .name = "zsraylib",
+            .root_module = b.createModule(.{
+                .root_source_file = b.path("src/main.zig"),
+                .target = target,
+                .optimize = optimize,
+                .link_libc = true,
+                .imports = &.{
+                    .{ .name = "zsraylib", .module = zsraylib_mod },
+                },
+            }),
+        });
+
+        // Note: Full WebAssembly support requires emscripten setup
+        // This creates the WASM file but you'll need to set up emscripten manually
+        b.installArtifact(wasm);
+    }
 }
