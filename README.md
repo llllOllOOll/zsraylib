@@ -8,7 +8,7 @@ This project provides Zig language bindings for Raylib, a simple C library desig
 
 ## Prerequisites
 
-- Zig 0.16.0 or later
+- Zig 0.16.0-dev.2261+d6b3dd25 (exact version required)
 - C compiler (usually included with Zig)
 - System libraries for graphics:
   - Linux: `libgl1-mesa-dev`, `libx11-dev`, `libxrandr-dev`, `libxinerama-dev`, `libxcursor-dev`, `libxi-dev`
